@@ -1,0 +1,463 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>H,S — Luxury Salon</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="showPage('heroPage')">H,S</div>
+  <ul class="nav-center" id="navCenter">
+    <li><a onclick="showPage('heroPage')">Home</a></li>
+    <li><a onclick="requireAuth('bookingPage')">Book</a></li>
+    <li><a onclick="showPage('contactPage')">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn" id="loginNavBtn" onclick="openModal('loginModal')">Sign In</button>
+    <button class="nav-btn primary" id="signupNavBtn" onclick="openModal('signupModal')">Join</button>
+    <div class="user-avatar hidden" id="userMenuBtn" onclick="showPage('dashboardPage')"></div>
+    <button class="nav-btn hidden" id="adminNavBtn" onclick="showPage('adminPage')" style="border-color:var(--gold);color:var(--gold);">Admin ✦</button>
+  </div>
+</nav>
+
+<!-- ══════════ PAGES ══════════ -->
+
+<!-- HOME PAGE -->
+<div class="page active" id="heroPage">
+  <section style="position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:2rem;">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">
+        <span>Luxury</span>
+        <span style="font-size:.8rem;color:var(--gold);">✦</span>
+        <span>Salon</span>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">Est. 2020 &nbsp;·&nbsp; Pimpri, Pune</div>
+      <h1 class="hero-name">H<span class="comma">,</span>S</h1>
+      <p class="hero-sub">Where artistry meets indulgence</p>
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="requireAuth('bookingPage')">Reserve Experience</button>
+        <button class="btn-ghost" onclick="showPage('contactPage')">Find Us</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">800+</span><span class="stat-label">Happy Clients</span></div>
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">Expert Artists</span></div>
+      <div class="stat"><span class="stat-num">5★</span><span class="stat-label">Google Rating</span></div>
+      <div class="stat"><span class="stat-num">4yr</span><span class="stat-label">Excellence</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <div class="services-strip">
+    <div class="strip-header">
+      <span class="eyebrow">What We Offer</span>
+      <h2 class="section-h">Our <em>Services</em></h2>
+    </div>
+    <div class="services-cards">
+      <div class="srv-card"><span class="srv-icon">✂️</span><div class="srv-name">Haircut & Style</div><div class="srv-desc">Precision cuts tailored to your face shape and personality.</div><div class="srv-price">from ₹499</div></div>
+      <div class="srv-card"><span class="srv-icon">🎨</span><div class="srv-name">Colour & Highlights</div><div class="srv-desc">Balayage, ombre, global colour crafted by colourists.</div><div class="srv-price">from ₹1,499</div></div>
+      <div class="srv-card"><span class="srv-icon">💆</span><div class="srv-name">Facial & Skin</div><div class="srv-desc">Luxury facials using premium skincare products.</div><div class="srv-price">from ₹899</div></div>
+      <div class="srv-card"><span class="srv-icon">💅</span><div class="srv-name">Nail Art & Spa</div><div class="srv-desc">Gel, acrylic, nail art and indulgent pedicures.</div><div class="srv-price">from ₹399</div></div>
+      <div class="srv-card"><span class="srv-icon">👰</span><div class="srv-name">Bridal Package</div><div class="srv-desc">Complete bridal transformation — hair, makeup, draping.</div><div class="srv-price">from ₹8,999</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING PAGE -->
+<div class="page" id="bookingPage">
+  <div class="booking-layout">
+    <div class="booking-sidebar">
+      <div class="bs-logo">H,S</div>
+      <h2>Reserve Your <em style="font-style:italic;color:var(--gold)">Experience</em></h2>
+      <p>Choose your service, pick a time that suits you, and our team will confirm within 30 minutes.</p>
+      <ul class="sidebar-steps" id="sidebarSteps">
+        <li><div class="step-dot done" id="step1dot">1</div> Choose Service</li>
+        <li><div class="step-dot" id="step2dot">2</div> Pick Date & Time</li>
+        <li><div class="step-dot" id="step3dot">3</div> Your Details</li>
+        <li><div class="step-dot" id="step4dot">4</div> Confirm</li>
+      </ul>
+    </div>
+    <div class="booking-form-card" id="bookFormCard">
+      <h3>Book an Appointment</h3>
+      <div class="booking-grid">
+        <div class="f-group">
+          <label>Service</label>
+          <div class="sel-wrap">
+            <select id="bkService" onchange="updateTotal()">
+              <option value="">Choose service…</option>
+              <option value="499">Haircut & Style — ₹499</option>
+              <option value="1499">Colour & Highlights — ₹1,499</option>
+              <option value="899">Facial & Skin — ₹899</option>
+              <option value="399">Nail Art & Spa — ₹399</option>
+              <option value="8999">Bridal Package — ₹8,999</option>
+              <option value="799">Full Body Waxing — ₹799</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Stylist Preference</label>
+          <div class="sel-wrap">
+            <select>
+              <option>No Preference</option>
+              <option>Priya</option>
+              <option>Anjali</option>
+              <option>Meera</option>
+              <option>Sunita</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-group full">
+          <label>Preferred Date</label>
+          <input type="date" id="bkDate" min="" />
+        </div>
+        <div class="f-group full">
+          <label>Preferred Time</label>
+          <div class="time-grid" id="timeGrid">
+            <button class="time-chip" onclick="selectTime(this)">10:00 AM</button>
+            <button class="time-chip" onclick="selectTime(this)">11:00 AM</button>
+            <button class="time-chip" onclick="selectTime(this)">12:00 PM</button>
+            <button class="time-chip" onclick="selectTime(this)">1:00 PM</button>
+            <button class="time-chip" onclick="selectTime(this)">2:00 PM</button>
+            <button class="time-chip" onclick="selectTime(this)">3:00 PM</button>
+            <button class="time-chip" onclick="selectTime(this)">4:00 PM</button>
+            <button class="time-chip" onclick="selectTime(this)">5:00 PM</button>
+            <button class="time-chip" onclick="selectTime(this)">6:00 PM</button>
+          </div>
+        </div>
+        <div class="f-group full">
+          <label>Special Requests</label>
+          <textarea style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--cream);padding:.8rem 1rem;font-family:'Jost',sans-serif;font-size:.85rem;font-weight:300;outline:none;width:100%;resize:vertical;min-height:80px;transition:border-color .3s;" placeholder="Any allergies, preferences, or notes…" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        </div>
+      </div>
+      <div class="booking-total">
+        <span class="total-label">Estimated Total</span>
+        <span class="total-price" id="totalPrice">Select a service</span>
+      </div>
+      <button class="btn-full mt2" onclick="submitBooking()">Confirm Appointment</button>
+    </div>
+    <div class="booking-success" id="bookingSuccess">
+      <div class="success-icon">✦</div>
+      <h3>Appointment Confirmed</h3>
+      <p>Thank you for choosing H,S. Our team will confirm your slot via phone shortly.<br>We look forward to welcoming you.</p>
+      <div class="booking-ref" id="bookingRef">REF: HS-000000</div>
+      <button class="btn-ghost mt2" onclick="showPage('dashboardPage')" style="margin:1.5rem auto 0;display:inline-block;">View My Appointments</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="contactPage">
+  <div class="contact-layout">
+    <div class="contact-left">
+      <span class="eyebrow">Find Us</span>
+      <h2>Visit <em>H,S</em><br>Salon</h2>
+      <p>We are conveniently located in the heart of Pimpri. Walk-ins welcome, appointments preferred.</p>
+      <div class="cinfo">
+        <div class="ci-item"><div class="ci-icon">📍</div><div><div class="ci-label">Address</div><div class="ci-val">123 Beauty Lane, Pimpri<br>Pune, Maharashtra 411018</div></div></div>
+        <div class="ci-item"><div class="ci-icon">📞</div><div><div class="ci-label">Phone</div><div class="ci-val"><a href="tel:+912012345678">+91 20 1234 5678</a></div></div></div>
+        <div class="ci-item"><div class="ci-icon">✉️</div><div><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:hello@hssalon.in">hello@hssalon.in</a></div></div></div>
+        <div class="ci-item"><div class="ci-icon">🕐</div><div><div class="ci-label">Hours</div><div class="ci-val">
+          <table class="hours-table">
+            <tr><td>Mon – Fri</td><td>9:00 AM – 8:00 PM</td></tr>
+            <tr><td>Saturday</td><td>9:00 AM – 7:00 PM</td></tr>
+            <tr><td>Sunday</td><td>10:00 AM – 5:00 PM</td></tr>
+          </table>
+        </div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form">
+        <h3>Send a Message</h3>
+        <div class="f-group"><label>Your Name</label><input type="text" placeholder="Anjali Sharma"/></div>
+        <div class="f-group"><label>Phone / Email</label><input type="text" placeholder="+91 98765 43210"/></div>
+        <div class="f-group"><label>Message</label><textarea style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--cream);padding:.8rem 1rem;font-family:'Jost',sans-serif;font-size:.85rem;font-weight:300;outline:none;width:100%;resize:vertical;min-height:100px;" placeholder="How can we help you?"></textarea></div>
+        <button class="btn-full" onclick="showToast('Message sent! We will get back to you soon.')">Send Message</button>
+      </div>
+      <div style="margin-top:1.5rem;background:var(--card);border:1px solid var(--border);padding:2rem;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);margin-bottom:.5rem;">Follow Us</div>
+        <div style="display:flex;justify-content:center;gap:1.5rem;margin-top:.8rem;">
+          <a href="#" style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--mid)'">Instagram</a>
+          <a href="#" style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--mid)'">Facebook</a>
+          <a href="https://wa.me/912012345678" style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color .3s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--mid)'">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMER DASHBOARD -->
+<div class="page" id="dashboardPage">
+  <div class="dash-layout">
+    <div class="dash-sidebar">
+      <div class="dash-profile">
+        <div class="dash-avatar" id="dashAvatar">A</div>
+        <div class="dash-name" id="dashName">Customer</div>
+        <div class="dash-email" id="dashEmail">user@email.com</div>
+      </div>
+      <ul class="dash-nav">
+        <li><a class="active" onclick="switchDashPanel('overview',this)"><span class="icon">◈</span> Overview</a></li>
+        <li><a onclick="switchDashPanel('appointments',this)"><span class="icon">◷</span> My Appointments</a></li>
+        <li><a onclick="requireAuth('bookingPage')"><span class="icon">✦</span> Book New</a></li>
+        <li><a onclick="switchDashPanel('profile',this)"><span class="icon">◉</span> Profile</a></li>
+      </ul>
+      <div class="dash-logout"><button onclick="logout()">Sign Out</button></div>
+    </div>
+    <div class="dash-main">
+      <!-- OVERVIEW -->
+      <div class="dash-panel active" id="panel-overview">
+        <div class="dash-welcome">Good day, <em id="dashWelcomeName">Guest</em></div>
+        <div class="dash-subtitle">Here's a summary of your H,S journey.</div>
+        <div class="stat-cards">
+          <div class="stat-card"><div class="sc-label">Total Visits</div><div class="sc-val">3</div><div class="sc-sub">Since joining</div></div>
+          <div class="stat-card"><div class="sc-label">Upcoming</div><div class="sc-val">1</div><div class="sc-sub">Next: Mar 28</div></div>
+          <div class="stat-card"><div class="sc-label">Total Spent</div><div class="sc-val">₹4.2k</div><div class="sc-sub">Lifetime value</div></div>
+        </div>
+        <div id="overviewAppts"></div>
+      </div>
+      <!-- APPOINTMENTS -->
+      <div class="dash-panel" id="panel-appointments">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;">
+          <div><div class="dash-welcome" style="font-size:1.8rem;">My Appointments</div><div class="dash-subtitle">All your bookings at H,S</div></div>
+          <button class="btn-gold" style="padding:.7rem 1.5rem;font-size:.65rem;" onclick="requireAuth('bookingPage')">+ Book New</button>
+        </div>
+        <div class="appointments-list" id="apptList"></div>
+      </div>
+      <!-- PROFILE -->
+      <div class="dash-panel" id="panel-profile">
+        <div class="dash-welcome" style="font-size:1.8rem;margin-bottom:.3rem;">My Profile</div>
+        <div class="dash-subtitle">Manage your account details.</div>
+        <div style="background:var(--card);border:1px solid var(--border);padding:2rem;max-width:500px;margin-top:1.5rem;">
+          <div class="f-group"><label>Full Name</label><input type="text" id="profileName"/></div>
+          <div class="f-group"><label>Email</label><input type="email" id="profileEmail"/></div>
+          <div class="f-group"><label>Phone</label><input type="tel" id="profilePhone" placeholder="+91 00000 00000"/></div>
+          <div class="f-group"><label>Date of Birth</label><input type="date"/></div>
+          <button class="btn-full" onclick="showToast('Profile updated successfully!')">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="page" id="adminPage" style="display:none;padding:0;">
+  <div style="display:grid;grid-template-columns:260px 1fr;min-height:100vh;">
+    <div class="admin-sidebar">
+      <div class="admin-logo">H,S</div>
+      <div class="admin-role">Admin Console</div>
+      <ul class="admin-nav">
+        <li><a class="active" onclick="switchAdminPanel('adash',this)"><span class="icon">◈</span> Dashboard</a></li>
+        <li><a onclick="switchAdminPanel('aorders',this)"><span class="icon">◷</span> Appointments</a></li>
+        <li><a onclick="switchAdminPanel('aclients',this)"><span class="icon">◉</span> Clients</a></li>
+        <li><a onclick="switchAdminPanel('aservices',this)"><span class="icon">✦</span> Services</a></li>
+        <li><a onclick="switchAdminPanel('asettings',this)"><span class="icon">⚙</span> Settings</a></li>
+      </ul>
+      <button class="admin-logout-btn" onclick="logout()">Sign Out</button>
+    </div>
+    <div class="admin-content">
+      <!-- ADMIN OVERVIEW -->
+      <div class="admin-panel active" id="adash">
+        <div class="admin-panel-header">
+          <h2>Dashboard Overview</h2>
+          <span id="adminDate"></span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Today's Bookings</div><div class="kpi-val">8</div><div class="kpi-chg up">↑ 2 from yesterday</div></div>
+          <div class="kpi-card"><div class="kpi-label">This Month Revenue</div><div class="kpi-val">₹62k</div><div class="kpi-chg up">↑ 14% vs last month</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Clients</div><div class="kpi-val">342</div><div class="kpi-chg up">↑ 18 new this week</div></div>
+          <div class="kpi-card"><div class="kpi-label">Pending Confirm</div><div class="kpi-val">3</div><div class="kpi-chg down">Needs attention</div></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-card">
+            <h4>Weekly Bookings</h4>
+            <div class="bar-chart">
+              <div class="bar-wrap"><div class="bar" style="height:60%"></div><div class="bar-label">Mon</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:80%"></div><div class="bar-label">Tue</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:50%"></div><div class="bar-label">Wed</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:95%"></div><div class="bar-label">Thu</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:100%"></div><div class="bar-label">Fri</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:75%"></div><div class="bar-label">Sat</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:40%"></div><div class="bar-label">Sun</div></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h4>Service Breakdown</h4>
+            <div class="donut-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Haircut & Style — 35%</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#8a6f2e"></div>Colour & Highlights — 25%</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--mid)"></div>Facial & Skin — 18%</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#3d3528"></div>Nail Art — 12%</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#2a2318"></div>Bridal & Other — 10%</div>
+            </div>
+          </div>
+        </div>
+        <div class="admin-table-card">
+          <div class="table-header"><h3>Recent Appointments</h3><div class="table-search"><input type="text" placeholder="Search…" oninput="filterTable(this)"/></div></div>
+          <table id="adminRecentTable">
+            <thead><tr><th>Client</th><th>Service</th><th>Date & Time</th><th>Status</th><th>Amount</th><th>Actions</th></tr></thead>
+            <tbody id="adminTbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- APPOINTMENTS PANEL -->
+      <div class="admin-panel" id="aorders">
+        <div class="admin-panel-header"><h2>All Appointments</h2><button class="btn-gold" style="padding:.6rem 1.4rem;font-size:.65rem;">Export CSV</button></div>
+        <div class="admin-table-card">
+          <div class="table-header"><h3>Appointments</h3><div class="table-search"><input type="text" placeholder="Search…"/></div></div>
+          <table><thead><tr><th>Ref</th><th>Client</th><th>Service</th><th>Date & Time</th><th>Stylist</th><th>Status</th><th>Amount</th><th>Actions</th></tr></thead>
+          <tbody id="adminAllTbody"></tbody></table>
+        </div>
+      </div>
+      <!-- CLIENTS -->
+      <div class="admin-panel" id="aclients">
+        <div class="admin-panel-header"><h2>Client Management</h2></div>
+        <div class="admin-table-card">
+          <div class="table-header"><h3>All Clients</h3><div class="table-search"><input type="text" placeholder="Search clients…"/></div></div>
+          <table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Total Visits</th><th>Last Visit</th><th>Lifetime Value</th></tr></thead>
+          <tbody>
+            <tr><td>Anjali Sharma</td><td>+91 98765 43210</td><td>anjali@email.com</td><td>5</td><td>Mar 20, 2026</td><td class="td-gold">₹6,200</td></tr>
+            <tr><td>Priya Kulkarni</td><td>+91 87654 32109</td><td>priya@email.com</td><td>3</td><td>Mar 18, 2026</td><td class="td-gold">₹3,400</td></tr>
+            <tr><td>Meena Patil</td><td>+91 76543 21098</td><td>meena@email.com</td><td>8</td><td>Mar 22, 2026</td><td class="td-gold">₹11,500</td></tr>
+            <tr><td>Sunita Joshi</td><td>+91 65432 10987</td><td>sunita@email.com</td><td>2</td><td>Feb 28, 2026</td><td class="td-gold">₹1,800</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <!-- SERVICES -->
+      <div class="admin-panel" id="aservices">
+        <div class="admin-panel-header"><h2>Services & Pricing</h2><button class="btn-gold" style="padding:.6rem 1.4rem;font-size:.65rem;">+ Add Service</button></div>
+        <div class="admin-table-card">
+          <div class="table-header"><h3>Service List</h3></div>
+          <table><thead><tr><th>Service</th><th>Category</th><th>Duration</th><th>Price</th><th>Active</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td class="td-service">Haircut & Style</td><td>Hair</td><td>60 min</td><td class="td-gold">₹499+</td><td><span class="appt-badge badge-done">Active</span></td><td><div class="action-btns"><button class="act-btn">Edit</button></div></td></tr>
+            <tr><td class="td-service">Colour & Highlights</td><td>Hair</td><td>120 min</td><td class="td-gold">₹1,499+</td><td><span class="appt-badge badge-done">Active</span></td><td><div class="action-btns"><button class="act-btn">Edit</button></div></td></tr>
+            <tr><td class="td-service">Facial & Skin</td><td>Skin</td><td>60 min</td><td class="td-gold">₹899+</td><td><span class="appt-badge badge-done">Active</span></td><td><div class="action-btns"><button class="act-btn">Edit</button></div></td></tr>
+            <tr><td class="td-service">Nail Art & Spa</td><td>Nails</td><td>45 min</td><td class="td-gold">₹399+</td><td><span class="appt-badge badge-done">Active</span></td><td><div class="action-btns"><button class="act-btn">Edit</button></div></td></tr>
+            <tr><td class="td-service">Bridal Package</td><td>Special</td><td>4 hours</td><td class="td-gold">₹8,999+</td><td><span class="appt-badge badge-done">Active</span></td><td><div class="action-btns"><button class="act-btn">Edit</button></div></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <!-- SETTINGS -->
+      <div class="admin-panel" id="asettings">
+        <div class="admin-panel-header"><h2>Salon Settings</h2></div>
+        <div style="background:var(--card);border:1px solid var(--border);padding:2rem;max-width:560px;">
+          <div class="f-group"><label>Salon Name</label><input type="text" value="H,S Salon"/></div>
+          <div class="f-group"><label>Phone</label><input type="tel" value="+91 20 1234 5678"/></div>
+          <div class="f-group"><label>Email</label><input type="email" value="hello@hssalon.in"/></div>
+          <div class="f-group"><label>Address</label><textarea style="background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--cream);padding:.8rem 1rem;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;width:100%;resize:vertical;min-height:70px;">123 Beauty Lane, Pimpri, Pune 411018</textarea></div>
+          <button class="btn-full" onclick="showToast('Settings saved!')">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODALS ══════════ -->
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <div class="modal-header">
+      <span class="modal-logo">H,S</span>
+      <h2>Welcome Back</h2>
+      <p>Sign in to your account</p>
+    </div>
+    <div class="modal-body">
+      <div class="provider-btns">
+        <button class="provider-btn" onclick="loginWithGoogle()">
+          <svg class="provider-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <button class="provider-btn" onclick="loginWithPhone()">
+          <svg class="provider-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.49 5.49l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="var(--gold)"/></svg>
+          Continue with Phone
+        </button>
+      </div>
+      <div class="divider-or">or</div>
+      <div class="f-group"><label>Email</label><input type="email" id="loginEmail" placeholder="you@email.com"/></div>
+      <div class="f-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••"/></div>
+      <button class="btn-full" onclick="loginWithEmail()">Sign In</button>
+      <div class="form-footer">Don't have an account? <a onclick="switchModal('loginModal','signupModal')">Create one →</a></div>
+      <div class="form-footer" style="margin-top:.5rem;"><a onclick="closeModal('loginModal');showToast('Admin login: admin@hssalon.in / admin123')" style="color:var(--mid);font-size:.65rem;">Admin login?</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="signupModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+    <div class="modal-header">
+      <span class="modal-logo">H,S</span>
+      <h2>Create Account</h2>
+      <p>Join the H,S family</p>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchAuthTab('emailSignup',this)">Email</div>
+        <div class="auth-tab" onclick="switchAuthTab('phoneSignup',this)">Phone</div>
+        <div class="auth-tab" onclick="switchAuthTab('googleSignup',this)">Google</div>
+      </div>
+      <div class="auth-panel active" id="emailSignup">
+        <div class="f-group"><label>Full Name</label><input type="text" id="signupName" placeholder="Anjali Sharma"/></div>
+        <div class="f-group"><label>Email</label><input type="email" id="signupEmail" placeholder="you@email.com"/></div>
+        <div class="f-group"><label>Password</label><input type="password" id="signupPassword" placeholder="Min. 8 characters"/></div>
+        <button class="btn-full" onclick="signupWithEmail()">Create Account</button>
+      </div>
+      <div class="auth-panel" id="phoneSignup">
+        <div class="f-group"><label>Full Name</label><input type="text" id="signupNamePhone" placeholder="Anjali Sharma"/></div>
+        <div class="f-group">
+          <label>Phone Number</label>
+          <input type="tel" id="signupPhone" placeholder="+91 98765 43210"/>
+          <div class="hint">OTP will be sent to this number</div>
+        </div>
+        <button class="btn-full" onclick="sendOTP()">Send OTP</button>
+        <div id="otpSection" style="display:none;margin-top:1rem;">
+          <div class="f-group"><label>Enter OTP</label><input type="text" id="otpInput" placeholder="6-digit code" maxlength="6"/></div>
+          <button class="btn-full" onclick="verifyOTP()">Verify & Create Account</button>
+        </div>
+      </div>
+      <div class="auth-panel" id="googleSignup">
+        <p style="text-align:center;color:var(--mid);font-size:.8rem;margin-bottom:1.5rem;">Sign up quickly with your Google account.</p>
+        <button class="provider-btn" style="width:100%;justify-content:center;" onclick="loginWithGoogle()">
+          <svg class="provider-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+      </div>
+      <div class="form-footer" style="margin-top:1rem;">Already have an account? <a onclick="switchModal('signupModal','loginModal')">Sign in →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="mainFooter" style="padding:2rem 3rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--dark);">
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gold);">H,S</div>
+  <div style="font-size:.62rem;color:var(--mid);">© 2026 H,S Salon. All rights reserved.</div>
+  <div style="display:flex;gap:1.5rem;">
+    <a href="#" style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);text-decoration:none;">Instagram</a>
+    <a href="#" style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);text-decoration:none;">Facebook</a>
+    <a href="https://wa.me/912012345678" style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mid);text-decoration:none;">WhatsApp</a>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
+
